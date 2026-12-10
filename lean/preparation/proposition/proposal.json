@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a:\\mathbb{N}\\to\\mathbb{N}$ be defined by $a(0)=1$",
+      "id": "sequence-domain-and-initial-value",
+      "lean_fragment": "∀ a : ℕ → ℕ,\n    a 0 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the following recurrence for all positive integers $n$.\n\n$$a(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{n-k}{k}\\,2^{n-2k}\\,a(k).$$",
+      "id": "positive-index-recurrence",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n      a n = ∑ k ∈ Finset.range (n / 2 + 1),\n        Nat.choose (n - k) k * 2 ^ (n - 2 * k) * a k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each index $k$ in the sum is strictly less than $n$, so the recurrence defines a unique sequence. Take the roots in the real numbers for positive $n$.",
+      "id": "unique-recursion-and-positive-real-roots",
+      "lean_fragment": "∀ a : ℕ → ℕ,\n    a 0 = 1 →\n    (∀ n : ℕ, 0 < n →\n      a n = ∑ k ∈ Finset.range (n / 2 + 1),\n        Nat.choose (n - k) k * 2 ^ (n - 2 * k) * a k) →\n    Filter.Tendsto (fun n : ℕ => (a n : ℝ) ^ (1 / (n : ℝ)))\n      Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following limit of the real nth roots of the sequence defined below.\n\n$$\\lim_{n\\to\\infty} a(n)^{1/n}=3.$$",
+      "id": "full-limit-at-three",
+      "lean_fragment": "Filter.Tendsto (fun n : ℕ => (a n : ℝ) ^ (1 / (n : ℝ)))\n      Filter.atTop (𝓝 (3 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-42cfb7efb98d23cf151385b0c9f77ab36131f02c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the full convergence to three for the unique natural number sequence specified by Hanna’s zero-indexed initial value and binomial recurrence.",
+      "credit": "Václav Kotěšovec posed the conjecture in 2015. Paul D. Hanna created the sequence entry in 2004 and supplied its recurrence in 2006. The Trureturing Blueprint records the later Lean proof. An earlier public report says its proof was withheld.",
+      "motivation": "Taking real roots of increasing order isolates the exponential growth rate of the common row endpoints of the OEIS triangle A092686. Kotěšovec conjectured that this rate is exactly three.",
+      "statement": "Prove the following limit of the real nth roots of the sequence defined below.\n\n$$\\lim_{n\\to\\infty} a(n)^{1/n}=3.$$",
+      "title": "Kotěšovec’s root-limit conjecture for OEIS A092687"
+    },
+    "zh": {
+      "contribution": "冻结命题以从零开始的初值和 Hanna 的二项式递推唯一确定自然数列，并陈述该数列在正下标处取相应次数的实数方根后收敛到三。",
+      "credit": "Václav Kotěšovec 于 2015 年提出猜想。Paul D. Hanna 于 2004 年创建数列条目，2006 年给出递推。Trureturing 的 Blueprint 记录了后来的 Lean 证明。一份较早的公开报告称其证明未公开。",
+      "motivation": "对三角阵 A092686 各行的共同端点组成的数列逐项取实数方根，根的次数等于该项的正下标，由此考察数列的精确指数增长率。Kotěšovec 猜想该增长率为三。",
+      "statement": "设下文定义的数列为 $a(n)$。证明其在实数中取 $n$ 次方根后的极限为\n\n$$\\lim_{n\\to\\infty} a(n)^{1/n}=3.$$",
+      "title": "Kotěšovec 关于 OEIS A092687 的方根极限猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-220927-92F1-OeisA092687RootLimit",
+  "review_scope": {
+    "boundary_cases": "Index zero is handled by the initial value, and indices from one onward give the positive-index roots. Both endpoints of the recurrence sum occur, with exponent zero at the upper endpoint for even indices.",
+    "correspondence": {
+      "conclusion": "The encoding states the full positive-direction limit to the real number three along the natural tail, using the real reciprocal index as exponent.",
+      "correspondence": "All recurrence indices are earlier than the index being evaluated, so existence by recursion and uniqueness by strong induction identify every sequence meeting the Lean premises with the OEIS sequence.",
+      "definitions": "Hanna’s sequence has natural terms and starts at zero. Line 8 specifies the recurrence, line 15 gives the base case and executable recurrence, and line 19 confirms the zero offset.",
+      "hypotheses": "The sole premises are the initial value one and the displayed recurrence at every positive natural index. The upper bound of the sum includes the floor of half of that index.",
+      "reviewer": "site-review-z8Y9UjgHp_GQNa_oVM8Ly8GTlcaPyRvapwtzw-oCaeg",
+      "scope": "The fixed OEIS entry poses this one root-limit conjecture. The triangle description and generating function identify the sequence. The later dossier’s leading-asymptotic-factor question is separate.",
+      "source_statement": "OEIS A092687 revision 18, line 6 gives Kotěšovec’s 2015 conjecture that the real nth roots tend to three. The frozen README states that complete limit."
+    },
+    "dependencies": "The target uses Mathlib natural arithmetic, binomial coefficients, finite sums, real powers and filters. The fixed upstream sequence and formal limit are later corroboration.",
+    "domains": "Indices and sequence values are natural numbers including zero. The roots, their exponents and the limit value are in the real numbers.",
+    "nonvacuity": "The initial term and finite sums of earlier terms construct a sequence satisfying both premises. The same recurrence determines its value at every natural index.",
+    "preparer": "site-publication-42cfb7efb98d23cf151385b0c9f77ab36131f02c",
+    "reviewer": "site-review-z8Y9UjgHp_GQNa_oVM8Ly8GTlcaPyRvapwtzw-oCaeg",
+    "source_sha256": "be670dc15d130fc489bcf0e9e0ad3b4642f21db57dfa285c108ba3e7e940f0e3",
+    "target_digest": "78f31bea41709426dbfd3cd7123f1f0779c3ea3509533216ccf451d5084c7e64"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Václav Kotěšovec"
+    ],
+    "locator": "OEIS A092687, revision 18, line 6, conjecture dated June 29, 2015.",
+    "path": "README.md",
+    "prior_credit": "Václav Kotěšovec posed the conjecture in 2015. Paul D. Hanna created A092687 in 2004 and supplied its binomial recurrence in 2006. The Trureturing Blueprint records a Lean proof. An earlier public report described a proof that was withheld.",
+    "revision": "42cfb7efb98d23cf151385b0c9f77ab36131f02c",
+    "sha256": "be670dc15d130fc489bcf0e9e0ad3b4642f21db57dfa285c108ba3e7e940f0e3"
+  },
+  "source_digest": "be670dc15d130fc489bcf0e9e0ad3b4642f21db57dfa285c108ba3e7e940f0e3",
+  "sources": {
+    "README.md": {
+      "sha256": "be670dc15d130fc489bcf0e9e0ad3b4642f21db57dfa285c108ba3e7e940f0e3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℕ,\n    a 0 = 1 →\n    (∀ n : ℕ, 0 < n →\n      a n = ∑ k ∈ Finset.range (n / 2 + 1),\n        Nat.choose (n - k) k * 2 ^ (n - 2 * k) * a k) →\n    Filter.Tendsto (fun n : ℕ => (a n : ℝ) ^ (1 / (n : ℝ)))\n      Filter.atTop (𝓝 (3 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "78f31bea41709426dbfd3cd7123f1f0779c3ea3509533216ccf451d5084c7e64"
+  },
+  "target_id": "proposition"
+}

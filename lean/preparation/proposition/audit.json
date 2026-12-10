@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first listed term is one and the OEIS offset begins at zero. The source program explicitly assigns one at that index, independently of its recurrence branch.",
+      "clause": "sequence-domain-and-initial-value",
+      "conclusion": "This clause fixes the input sequence for the limit. It leaves the full limit to three to the final clause of the frozen proposition.",
+      "definitions": "The natural numbers start at zero. Both the argument and the output of the function are natural, and its value at index zero is the natural number one.",
+      "dependencies": "The premise uses Mathlib natural numbers and ordinary function evaluation and equality. The pinned OEIS data and program identify the initial value independently of the later proof.",
+      "hypotheses": "The initial equality is an implication premise, followed by the separate positive-index recurrence premise. Neither a shifted starting term nor any extra positivity premise is used.",
+      "nonvacuity": "The upstream sequence is a natural-valued function with that initial value. Together with its recurrence it witnesses that the Lean premises can be satisfied.",
+      "quantifiers": "The source names the single recursively defined sequence. Lean quantifies over every function from naturals to naturals, then restricts to functions with the specified base and recurrence, which determine exactly one function.",
+      "scope_and_credit": "Paul D. Hanna created the zero-indexed entry in 2004. The initial term and offset identify his sequence, and the 2015 limit conjecture is credited separately to Václav Kotěšovec.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the only summation index is zero, so the next term is two. At each even index the included top summand has exponent zero, and all exponents and binomial arguments are nonnegative.",
+      "clause": "positive-index-recurrence",
+      "conclusion": "The equality gives the next term from the weighted sum in Hanna’s formula. In Lean it is a premise for the desired limit, with the same three factors in each summand.",
+      "definitions": "Natural division by two gives the floor. Finset.range with one added includes that upper endpoint. Nat.choose takes n minus k over k and multiplies the stated power of two and the earlier term.",
+      "dependencies": "The encoding relies on natural division and subtraction, Nat.choose and a Mathlib finite sum. The summation bounds prevent natural subtraction from altering the intended integer differences.",
+      "hypotheses": "The recurrence is assumed at each index strictly above zero. The separate initial value remains necessary because the recurrence at zero would only return the term already at zero.",
+      "nonvacuity": "Every summation index is smaller than the positive index being defined. The fixed upstream recursive function uses precisely these earlier values, providing an inhabitant of the premise.",
+      "quantifiers": "The recurrence applies for every positive natural index n. At each such n the finite sum includes each natural index k from zero through the floor of half of n.",
+      "scope_and_credit": "This is Paul D. Hanna’s July 2006 recurrence in OEIS revision 18, line 8, with the executable initial-value convention on line 15. The neighboring generating function is descriptive context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The recurrence starts above zero. Lean supplies a total value of the real power expression at zero, while the set of indices at least one is eventual and determines the same limit.",
+      "clause": "unique-recursion-and-positive-real-roots",
+      "conclusion": "Strong induction identifies any admissible function with the sequence in the source. This justifies using the same full limit statement for the universally quantified formulation.",
+      "definitions": "The recursion is well founded on the natural index. The limit expression casts each natural term and the index to the reals and takes the real power with reciprocal index.",
+      "dependencies": "Only well-founded recursion on natural indices and the Mathlib natural tail filter and real powers are required for this correspondence. The positive summation range supports the recursion.",
+      "hypotheses": "Agreement uses the initial value and the recurrence for positive indices. The requirement to use positive indices for roots holds on the entire tail of the natural atTop filter.",
+      "nonvacuity": "The upstream definition constructs a value at zero and then a finite natural sum at each positive index. This establishes existence alongside the strong-induction argument for uniqueness.",
+      "quantifiers": "For each positive n the bound on k gives k strictly smaller than n. Thus the universal quantifier over functions in Lean refers to exactly one function once both recurrence premises are imposed.",
+      "scope_and_credit": "The uniqueness and real-root conventions explain the encoding of Hanna’s sequence and Kotěšovec’s limit. They do not add a requested theorem about the triangle or its generating function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive natural indices form a cofinal tail. The value given to the root expression at zero has no effect on the limit and adds no obligation at the initial index.",
+      "clause": "full-limit-at-three",
+      "conclusion": "The target affirms convergence to the real number three. This is the same direction and full limit as the conjecture, including eventual control from both sides.",
+      "definitions": "For positive n, the real power of the cast term with exponent one divided by the real cast of n denotes the real nth root of that nonnegative term.",
+      "dependencies": "Mathlib supplies the real power operation, the natural atTop filter and the real neighborhood filter. The fixed upstream proof establishes this exact convergence for the uniquely defined sequence.",
+      "hypotheses": "The target uses exactly the two earlier sequence hypotheses, with no growth assumption. Nonnegativity for real roots follows from the natural-valued codomain.",
+      "nonvacuity": "The defining recursion has an actual natural sequence and arbitrarily large positive indices. The asserted convergence concerns the values on that infinite tail.",
+      "quantifiers": "The full tail of natural indices tends to infinity. Tendsto to the real neighborhood filter requires all sufficiently large indices to lie within any given neighborhood of three.",
+      "scope_and_credit": "Václav Kotěšovec posed this exact conjecture on June 29, 2015 in OEIS revision 18, line 6. Trureturing’s later Blueprint theorem is credited as the formal solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2a29b86bfa551253a1486faa5e2d4f65765a9426dc74d15bcd7263ae4a186989",
+  "repository": "lean4human/L4H-20261210-220927-92F1-OeisA092687RootLimit",
+  "reviewer_operation": "site-review-z8Y9UjgHp_GQNa_oVM8Ly8GTlcaPyRvapwtzw-oCaeg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions cover the entire conjecture in OEIS A092687 revision 18, line 6, together with the positive-index recurrence on line 8 and the zero initial term and offset on lines 15 and 19. The recurrence uniquely determines the natural sequence by its smaller indices. The universal Lean form therefore gives the same unrestricted tail limit of real roots. The other OEIS lines provide sequence data, descriptions, code and cross references, with no second question in this fixed entry. The later Blueprint proof confirms the full limit for the same sequence.",
+  "source_digest": "be670dc15d130fc489bcf0e9e0ad3b4642f21db57dfa285c108ba3e7e940f0e3",
+  "target_id": "proposition"
+}
