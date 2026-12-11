@@ -24,6 +24,30 @@
           "value": "确定 OEIS 三角阵 A092686 各行两个相等端点所组成数列的精确指数增长率。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero is handled by the initial value, and indices from one onward give the positive-index roots. Both endpoints of the recurrence sum occur, with exponent zero at the upper endpoint for even indices.",
+        "correspondence": {
+          "conclusion": "The encoding states the full positive-direction limit to the real number three along the natural tail, using the real reciprocal index as exponent.",
+          "correspondence": "All recurrence indices are earlier than the index being evaluated, so existence by recursion and uniqueness by strong induction identify every sequence meeting the Lean premises with the OEIS sequence.",
+          "definitions": "Hanna’s sequence has natural terms and starts at zero. Line 8 specifies the recurrence, line 15 gives the base case and executable recurrence, and line 19 confirms the zero offset.",
+          "hypotheses": "The sole premises are the initial value one and the displayed recurrence at every positive natural index. The upper bound of the sum includes the floor of half of that index.",
+          "reviewer": "site-review-z8Y9UjgHp_GQNa_oVM8Ly8GTlcaPyRvapwtzw-oCaeg",
+          "scope": "The fixed OEIS entry poses this one root-limit conjecture. The triangle description and generating function identify the sequence. The later dossier’s leading-asymptotic-factor question is separate.",
+          "source_statement": "OEIS A092687 revision 18, line 6 gives Kotěšovec’s 2015 conjecture that the real nth roots tend to three. The frozen README states that complete limit."
+        },
+        "dependencies": "The target uses Mathlib natural arithmetic, binomial coefficients, finite sums, real powers and filters. The fixed upstream sequence and formal limit are later corroboration.",
+        "domains": "Indices and sequence values are natural numbers including zero. The roots, their exponents and the limit value are in the real numbers.",
+        "evidence": {
+          "audit_sha256": "0c6b95ebcfe817c46551eb6f77e0077b44300ceac2b7e0128279b077c6b6a153",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2a29b86bfa551253a1486faa5e2d4f65765a9426dc74d15bcd7263ae4a186989"
+        },
+        "nonvacuity": "The initial term and finite sums of earlier terms construct a sequence satisfying both premises. The same recurrence determines its value at every natural index.",
+        "preparer": "site-publication-42cfb7efb98d23cf151385b0c9f77ab36131f02c",
+        "reviewer": "site-review-z8Y9UjgHp_GQNa_oVM8Ly8GTlcaPyRvapwtzw-oCaeg",
+        "source_sha256": "be670dc15d130fc489bcf0e9e0ad3b4642f21db57dfa285c108ba3e7e940f0e3",
+        "target_digest": "78f31bea41709426dbfd3cd7123f1f0779c3ea3509533216ccf451d5084c7e64"
+      },
       "source": {
         "authors": [
           "Václav Kotěšovec"
@@ -34,7 +58,7 @@
         "revision": "42cfb7efb98d23cf151385b0c9f77ab36131f02c",
         "sha256": "be670dc15d130fc489bcf0e9e0ad3b4642f21db57dfa285c108ba3e7e940f0e3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "78f31bea41709426dbfd3cd7123f1f0779c3ea3509533216ccf451d5084c7e64"
     }
   }
