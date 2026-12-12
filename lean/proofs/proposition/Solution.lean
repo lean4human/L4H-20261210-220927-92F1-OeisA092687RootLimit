@@ -2,19 +2,22 @@
 import Target
 import D5.S3.Analytic.Asymptotics.HannaA092687
 
-open Filter Finset
-open scoped BigOperators Topology
+open Finset
+open scoped BigOperators
 
-open D5.S3.Analytic.Asymptotics.HannaA092687 (sequence result)
+open D5.S3.Analytic.Asymptotics.HannaA092687 (sequence)
 
-/-- Remove the upstream definition's termination guard over its stated summation range. -/
+/-- Every index in the sum satisfies the guard in the upstream recurrence. -/
 private theorem fixedSequenceRecurrence {n : ℕ} (hn : 0 < n) :
     sequence n = ∑ k ∈ range (n / 2 + 1),
       Nat.choose (n - k) k * 2 ^ (n - 2 * k) * sequence k := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hn)
-  rw [sequence]
-  exact sum_congr rfl fun k hk => by
-    simp [show k ≤ (m + 1) / 2 by simpa using mem_range.mp hk]
+  conv_lhs =>
+    simp only [D5.S3.Analytic.Asymptotics.HannaA092687.sequence]
+  apply sum_congr rfl
+  intro k hk
+  have hguard : k ≤ (m + 1) / 2 := Nat.lt_succ_iff.mp (mem_range.mp hk)
+  simp [hguard]
 
 theorem wishpool_solution : wishpool_target_prop := by
   unfold wishpool_target_prop
@@ -23,7 +26,7 @@ theorem wishpool_solution : wishpool_target_prop := by
     induction n using Nat.strong_induction_on with
     | h n ih =>
       by_cases hn : n = 0
-      · simpa [hn, sequence] using hzero
+      · simpa only [hn, D5.S3.Analytic.Asymptotics.HannaA092687.sequence] using hzero
       · have hp : 0 < n := by omega
         rw [hrec n hp, fixedSequenceRecurrence hp]
         apply sum_congr rfl
@@ -32,4 +35,4 @@ theorem wishpool_solution : wishpool_target_prop := by
         rw [ih k (by omega)]
   have hfun : a = sequence := funext hagree
   rw [hfun]
-  exact result
+  exact D5.S3.Analytic.Asymptotics.HannaA092687.result
